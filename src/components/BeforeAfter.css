@@ -1,0 +1,121 @@
+.before-after-section {
+  padding: var(--section-padding);
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ba-container {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  gap: 30px;
+  position: relative;
+  z-index: 5;
+}
+
+/* Base Panel */
+.ba-panel {
+  flex: 1;
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transition: transform 0.4s ease;
+}
+
+.ba-panel:hover {
+  transform: translateY(-5px);
+}
+
+.ba-title {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 20px;
+}
+
+.ba-desc {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.6;
+}
+
+/* Before Panel */
+.panel-before {
+  background: rgba(40, 40, 50, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.panel-before .ba-title {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.panel-before .ba-desc {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.panel-before .ba-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* After Panel */
+.panel-after {
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(236, 72, 153, 0.3);
+  box-shadow: 0 10px 40px rgba(236, 72, 153, 0.15), inset 0 0 40px rgba(168, 85, 247, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-after::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%; right: -50%; bottom: -50%;
+  background: radial-gradient(circle at center, rgba(236, 72, 153, 0.2), transparent 50%);
+  animation: pulse-glow 4s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.panel-after .ba-title, 
+.panel-after .ba-desc,
+.panel-after .ba-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.panel-after .ba-title {
+  background: var(--gradient-love);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.panel-after .ba-desc {
+  color: var(--text-primary);
+}
+
+.panel-after .ba-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ba-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

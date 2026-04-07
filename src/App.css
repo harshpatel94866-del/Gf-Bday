@@ -1,0 +1,111 @@
+/* ===== APP LAYOUT ===== */
+.app {
+  position: relative;
+  min-height: 100vh;
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  animation: mainFadeIn 1s ease-out;
+}
+
+@keyframes mainFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== NAVIGATION DOTS ===== */
+.nav-dots {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nav-dot {
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.nav-dot:hover {
+  transform: scale(1.5);
+}
+
+.nav-dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(236, 72, 153, 0.25);
+  border: 1px solid rgba(236, 72, 153, 0.15);
+  transition: all 0.3s ease;
+}
+
+.nav-dot:hover .nav-dot-inner {
+  background: rgba(236, 72, 153, 0.8);
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.5);
+}
+
+/* ===== SCROLL SMOOTHING ===== */
+.main-content > section,
+.main-content > .section-divider {
+  scroll-margin-top: 20px;
+}
+
+/* ===== SECTION BACKGROUNDS (alternating glows) ===== */
+.main-content > section:nth-child(even)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse at 30% 50%, rgba(168, 85, 247, 0.04), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.main-content > section:nth-child(odd)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse at 70% 50%, rgba(236, 72, 153, 0.04), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 768px) {
+  .nav-dots {
+    right: 10px;
+    gap: 10px;
+  }
+
+  .nav-dot-inner {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-dots {
+    display: none;
+  }
+}
